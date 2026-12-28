@@ -51,7 +51,7 @@ body {
 
 .sleep-icon i{
   color: #E3E3E3;
-  font-size: 25px;
+  font-size: 1.2em;
 }
 
 .hero-section {
@@ -108,6 +108,10 @@ body {
     height: 75px;
   }
   
+  .sleep-icon i {
+    font-size: 3em;
+  }
+  
   
   .hero-section {
     margin-top: 220px;
@@ -138,7 +142,7 @@ body {
   }
   
   .sleep-icon i {
-    font-size: 54px;
+    font-size: 4em;
   }
   
   
@@ -171,7 +175,7 @@ body {
   }
   
   .sleep-icon i {
-    font-size: 120px;
+    font-size: 7em;
   }
   
   
@@ -195,7 +199,7 @@ body {
 
 @media (min-width: 5001px) and (max-width: 10000px) {
   .nav-bar {
-    height: 570px;
+    height: 670px;
   }
   
   .sleep-icon {
@@ -204,7 +208,7 @@ body {
   }
   
   .sleep-icon i {
-    font-size: 230px;
+    font-size: 10em;
   }
   
   
@@ -221,7 +225,7 @@ body {
   }
   
   .text-secondary img {
-    height: 130px;
-    width: 130px;
+    height: 240px;
+    width: 240px;
   }
 }
