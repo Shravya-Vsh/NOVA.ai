@@ -1,7 +1,11 @@
+/* GENERAL */
+
 * {
   box-sizing: border-box;
-  font-family: Poppins;
+  font-family: 'Poppins', sans-serif;
 }
+
+/* BODY */
 
 body {
   margin: 0;
@@ -14,35 +18,42 @@ body {
   background-repeat: no-repeat;
 }
 
+/* NAVBAR */
+
 .nav-bar {
-  height: 120px;
+  height: clamp(120px, 10vw ,360px);
   display: flex;
+  gap: 15px;
   align-items: center;
   justify-content: space-between;
   padding: 5px 10px;
 }
 
+/* APP LOGO */
+
 .left-section {
-  height: 80%;
-  width: auto;
+  height: 65%;
+  width: clamp(100px, 12vw, 240px);
+  flex-shrink: 0;
 }
 
 .left-section img {
-  width: auto;
+  width: 100%;
   height: 100%;
   object-fit: contain;
 }
+
+/* SLEEP ICON */
 
 .sleep-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 45px;
-  width: 45px;
-  padding: 5px;
-  border: 1px solid transparent;
+  height: clamp(75px, 6vw, 220px);
+  width: clamp(75px, 6vw, 220px);
+  padding: clamp(5px, 0.5vw, 15px);
+  border: clamp(1.5px, 0.15vw, 4px) solid transparent;
   
-  background-color: #00042A;
   border-radius: 10px;
   background:
     linear-gradient(#00042A, #00042A) padding-box,
@@ -51,23 +62,30 @@ body {
 
 .sleep-icon i{
   color: #E3E3E3;
-  font-size: 1.2em;
+  font-size: clamp(35px, 2vw, 240px);
 }
+
+/* HERO SECTION */
 
 .hero-section {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  gap: 10px;
-  justify-self: center;
-  margin-top: 120px;
+  gap: clamp(15px, 1.2em, 60px);
+  margin-top: clamp(120px, 12vh, 400px);
+  width: min(100%, 1600px);
+  margin-left: auto;
+  margin-right: auto;
 }
 
+/* TEXT PRIMARY */
+
 .text-primary {
-  font-size: 3em;
+  font-size: clamp(35px, 3vw, 240px);
   font-weight: 700;
   color: white;
+  text-align: center;
 }
 
 .user-name {
@@ -78,11 +96,14 @@ body {
   color: transparent;
 }
 
+/* TEXT SECONDARY */
+
 .text-secondary {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8em;
+  gap: 5px;
+  font-size: clamp(13px, 1.2vw, 190px);
   font-weight: 450;
   color: #999999;
 }
@@ -94,138 +115,44 @@ body {
 
 .text-secondary img {
   object-fit: contain;
-  width: 20px;
-  height: 20px;
+  width: clamp(40px, 2vw, 250px);
+  height: clamp(40px, 2vw, 250px);
 }
 
-@media (min-width: 651px) and (max-width: 1200px) {
-  .nav-bar {
-    height: 160px;
-  }
-  
-  .sleep-icon {
-    width: 75px;
-    height: 75px;
-  }
-  
-  .sleep-icon i {
-    font-size: 3em;
-  }
-  
-  
-  .hero-section {
-    margin-top: 220px;
-  }
-  
-  .text-primary {
-    font-size: 4em;
-  }
-  
-  .text-secondary {
-    font-size: 1.2em;
-  }
-  
-  .text-secondary img {
-    height: 35px;
-    width: 35px;
-  }
-}
+/* SMALL SCREENS ADJUSTMENT */
 
-@media (min-width: 1201px) and (max-width: 2000px) {
+@media (max-width: 650px) {
   .nav-bar {
-    height: 240px;
-  }
-  
-  .sleep-icon {
-    width: 120px;
     height: 120px;
   }
   
-  .sleep-icon i {
-    font-size: 4em;
-  }
-  
-  
-  .hero-section {
-    margin-top: 320px;
-  }
-  
-  .text-primary {
-    font-size: 5.5em;
-  }
-  
-  .text-secondary {
-    font-size: 2em;
-  }
-  
-  .text-secondary img {
-    height: 50px;
-    width: 50px;
-  }
-}
-
-@media (min-width: 2001px) and (max-width: 5000px) {
-  .nav-bar {
-    height: 360px;
-  }
-  
   .sleep-icon {
-    width: 220px;
-    height: 220px;
-  }
-  
-  .sleep-icon i {
-    font-size: 7em;
-  }
-  
-  
-  .hero-section {
-    margin-top: 430px;
+    width: 45px;
+    height: 45px;
+    padding: 5px;
+    border: 1px solid transparent;
   }
   
   .text-primary {
-    font-size: 7em;
+    font-size: clamp(35px, 8vw, 55px);
+    padding: 0 10px;
   }
   
   .text-secondary {
-    font-size: 3.2em;
+    flex-wrap: wrap;
+    text-align: center;
   }
   
-  .text-secondary img {
-    height: 75px;
-    width: 75px;
-  }
-}
-
-@media (min-width: 5001px) and (max-width: 10000px) {
-  .nav-bar {
-    height: 670px;
-  }
-  
-  .sleep-icon {
-    width: 360px;
-    height: 360px;
+  .hero-section {
+    gap: clamp(7px, 2vw, 11px)
   }
   
   .sleep-icon i {
-    font-size: 10em;
-  }
-  
-  
-  .hero-section {
-    margin-top: 620px;
-  }
-  
-  .text-primary {
-    font-size: 9em;
-  }
-  
-  .text-secondary {
-    font-size: 4.6em;
+    font-size: 20px;
   }
   
   .text-secondary img {
-    height: 240px;
-    width: 240px;
+    height: clamp(15px, 1.3vw, 20px);
+    width: clamp(15px, 1.3vw, 20px);
   }
 }
