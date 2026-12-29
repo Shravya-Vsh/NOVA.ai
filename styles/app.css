@@ -72,7 +72,7 @@ body {
     linear-gradient(90deg, #002787, #240087) border-box;
 }
 
-.sleep-icon:hover {
+.sleep-icon:active {
   transform: rotate(-8deg);
   box-shadow: 0 0 18px rgba(36, 0, 135, 0.4);
 }
@@ -403,4 +403,26 @@ body {
 
 .hide-container {
   display: none !important;
+}
+
+/* SLEEP MODE */
+
+body {
+  transition: filter 0.3s ease, background-color 0.3s ease;
+}
+
+body.dark-mode {
+  background-image: none;
+  background-color: #020312;
+  filter: brightness(0.83) contrast(0.95);
+}
+
+body.dark-mode .sleep-icon {
+  background:
+    linear-gradient(#020312, #020312) padding-box,
+    linear-gradient(90deg, #ffb703, #fb8500) border-box;
+}
+
+body.dark-mode .sleep-icon i {
+  color: #ffb703;
 }

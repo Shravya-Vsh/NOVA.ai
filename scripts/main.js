@@ -9,6 +9,8 @@ function loadPage() {
     sendMessage();
   });
   
+  toggleDarkMode();
+  
   document.querySelector('.js-type-box').addEventListener('keydown', (event) => {
     if (event.key === 'Enter' || event.keyCode === 13) {
       sendMessage();
@@ -56,5 +58,25 @@ function generateSuggestionsText() {
         sendMessage();
       }
     });
+  });
+}
+
+function toggleDarkMode() {
+  const sleepButton = document.querySelector('.js-sleep-icon');
+  
+  if (localStorage.getItem('app-theme')) {
+    if (JSON.parse(localStorage.getItem('app-theme')) === 'dark-mode') {
+      document.body.classList.add('dark-mode');
+    }
+  }
+  
+  sleepButton.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    
+    if (document.body.classList.contains('dark-mode')) {
+      localStorage.setItem('app-theme', JSON.stringify('dark-mode'));
+    } else {
+      localStorage.setItem('app-theme', JSON.stringify('normal-mode'));
+    }
   });
 }
