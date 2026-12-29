@@ -47,12 +47,14 @@ function sendMessage() {
 }
 
 function generateSuggestionsText() {
-  suggestions.forEach((suggestion) => {
-    const button = document.querySelector(`.js-suggestion-button-${suggestion.id}`)
-    
-    button.addEventListener('click', () => {
-      document.querySelector('.js-type-box').value = suggestion.text;
-      sendMessage();
+  document.querySelectorAll('.js-suggestion').forEach((card) => {
+    card.addEventListener('click', () => {
+      const match = suggestions.find((s) => s.id === card.dataset.suggestionId);
+      
+      if (match) {
+        document.querySelector('.js-type-box').value = match.text;
+        sendMessage();
+      }
     });
   });
 }

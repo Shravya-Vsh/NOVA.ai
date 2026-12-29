@@ -30,10 +30,10 @@ export function generateSuggestionsHTML() {
   
   suggestions.forEach((suggestion) => {
     suggestionsHTML += `
-      <div class="suggestion js-suggestion">
+      <div class="suggestion js-suggestion" data-suggestion-id="${suggestion.id}">
         <img src="${suggestion.image}" alt="${suggestion.alt}">
         <div class="text-suggestion">${suggestion.text}</div>
-        <button class="js-suggestion-button-${suggestion.id}">⟩</button>
+        <button>⟩</button>
       </div>
     `;
   });
