@@ -1,4 +1,4 @@
-const suggestions = [
+export const suggestions = [
   {
     id: '1',
     image: 'images/bulb.png',
@@ -30,10 +30,10 @@ export function generateSuggestionsHTML() {
   
   suggestions.forEach((suggestion) => {
     suggestionsHTML += `
-      <div class="suggestion">
+      <div class="suggestion js-suggestion">
         <img src="${suggestion.image}" alt="${suggestion.alt}">
         <div class="text-suggestion">${suggestion.text}</div>
-        <button>⟩</button>
+        <button class="js-suggestion-button-${suggestion.id}">⟩</button>
       </div>
     `;
   });
