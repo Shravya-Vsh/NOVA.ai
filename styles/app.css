@@ -39,6 +39,7 @@ body {
   height: 65%;
   width: clamp(100px, 12vw, 240px);
   flex-shrink: 0;
+  mix-blend-mode: screen;
 }
 
 .left-section img {
@@ -310,32 +311,24 @@ body {
   margin-left: auto;
   margin-right: auto;
   color: white;
+  gap: clamp(10px, 0.5vw, 20px);
   font-size: clamp(14px, 1.2vw, 18px);
   margin-top: clamp(30px, 6vh, 70px);
-}
-
-/* MESSAGE CARRIER */
-
-.message-carrier {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  width: 100%;
-  margin-top: clamp(10px, 0.5vw, 20px);
-  gap: clamp(10px, 0.5vw, 20px);
+  max-height: calc(100svh - 200px);
+  overflow-y: auto;
 }
 
 /* YOUR MESSAGE */
 
 .your-message {
-  grid-column: 2;
   border: none;
   border-radius: 10px;
   background: linear-gradient(45deg, #008CFF, #7000FF);
   padding: 10px 10px;
   
-  justify-self: end;
+  align-self: flex-end;
   width: fit-content;
-  max-width: 95%;
+  max-width: 50%;
   min-width: 0;
   overflow-wrap: anywhere;
   white-space: normal;
@@ -344,15 +337,14 @@ body {
 /* AI REPLY */
 
 .ai-reply {
-  grid-column: 1;
   border-radius: 10px;
   border: none;
   background: linear-gradient(45deg, #00084B, #16005A);
   padding: 10px 10px;
   
-  justify-self: start;
+  align-self: flex-start;
   width: fit-content;
-  max-width: 95%;
+  max-width: 50%;
   min-width: 0;
   overflow-wrap: anywhere;
   white-space: normal;

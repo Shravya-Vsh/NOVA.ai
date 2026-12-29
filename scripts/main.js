@@ -21,22 +21,22 @@ function sendMessage() {
   let value = document.querySelector('.js-type-box').value.trim();
   
   if (value) {
-    const carrier = document.createElement('div');
-    carrier.classList.add('message-carrier');
+    const messagesContainer = document.querySelector('.js-messages');
     
     const message = document.createElement('div');
     message.classList.add('your-message');
     message.textContent = value;
-    carrier.appendChild(message);
     
     const aiReply = 'Hello, Legend!';
     
     const reply = document.createElement('div');
     reply.classList.add('ai-reply')
     reply.textContent = aiReply;
-    carrier.appendChild(reply);
     
-    document.querySelector('.js-messages').appendChild(carrier);
+    messagesContainer.appendChild(message);
+    messagesContainer.appendChild(reply);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
   
     document.querySelector('.js-type-box').value = '';
     document.querySelector('.js-suggestions-container').classList.add('hide-container');
