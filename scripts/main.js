@@ -19,7 +19,7 @@ function loadPage() {
 }
 loadPage();
 
-function sendMessage() {
+async function sendMessage() {
   let value = document.querySelector('.js-type-box').value.trim();
   
   if (value) {
@@ -28,23 +28,46 @@ function sendMessage() {
     const message = document.createElement('div');
     message.classList.add('your-message');
     message.textContent = value;
-    
-    const aiReply = 'Hello, Legend!';
+    messagesContainer.appendChild(message);
     
     const reply = document.createElement('div');
     reply.classList.add('ai-reply')
-    reply.textContent = aiReply;
-    
-    messagesContainer.appendChild(message);
+    reply.textContent = 'Thinking...';
     messagesContainer.appendChild(reply);
+    
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
-
-  
+    
     document.querySelector('.js-type-box').value = '';
     document.querySelector('.js-suggestions-container').classList.add('hide-container');
     document.querySelectorAll('.js-hide').forEach((element) => {
       element.classList.add('hide-container');
     });
+    
+    try {
+      const request = await fetch('http://localhost:3000/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: value
+        })
+      });
+      
+      const data = await request.json();
+      
+      if (!request.ok) {
+        throw new Error(data.error || 'Server error');
+      }
+      
+      reply.textContent = data.reply;
+      
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      
+    } catch (error) {
+      console.log(error);
+      reply.textContent = '❌ Something went wrong. Please try again.';
+    }
   }
 }
 
